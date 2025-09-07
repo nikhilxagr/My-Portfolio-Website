@@ -3,55 +3,53 @@
 // ===================================
 
 document.addEventListener("DOMContentLoaded", function () {
-  console.log("🚀 Portfolio initializing...");
-
   /* ===== NAVBAR FUNCTIONALITY ===== */
   const navbar = document.querySelector(".navbar");
   const navLinks = document.querySelectorAll(".navlinks");
-  const sections = document.querySelectorAll("section");
+  const sections = document.querySelectorAll("section[id]");
   const hamburger = document.getElementById("hamburger");
+  const mobileClose = document.getElementById("mobile-close");
   const mobileMenu = document.getElementById("mobile-menu");
   const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
   const mobileNavLinks = document.querySelectorAll(".mobile-navlinks");
 
-  // Navbar scroll effect
-  window.addEventListener("scroll", function () {
-    if (window.scrollY > 50) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
+  // Navbar scroll effect & scroll-spy
+  function updateActiveNav() {
+    if (navbar) {
+      navbar.classList.toggle("scrolled", window.scrollY > 24);
     }
 
-    // Update active link based on scroll position
     let current = "";
     sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-      if (window.pageYOffset >= sectionTop - 200) {
+      const sectionTop = section.offsetTop - 160;
+      if (window.scrollY >= sectionTop) {
         current = section.getAttribute("id");
       }
     });
 
     navLinks.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === `#${current}`) {
-        link.classList.add("active");
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        link.classList.toggle("active", href === `#${current}`);
       }
     });
 
     mobileNavLinks.forEach((link) => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === `#${current}`) {
-        link.classList.add("active");
+      const href = link.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        link.classList.toggle("active", href === `#${current}`);
       }
     });
-  });
+  }
 
-  // Smooth scroll for navigation links
+  window.addEventListener("scroll", updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  // Smooth scroll for anchor navigation links
   navLinks.forEach((link) => {
     link.addEventListener("click", function (e) {
       const href = this.getAttribute("href");
-      if (href.startsWith("#")) {
+      if (href && href.startsWith("#")) {
         e.preventDefault();
         const targetId = href.substring(1);
         const targetSection = document.getElementById(targetId);
@@ -66,23 +64,37 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   /* ===== MOBILE MENU ===== */
-  function toggleMobileMenu() {
-    mobileMenu.classList.toggle("active");
-    mobileMenuOverlay.classList.toggle("active");
-    document.body.style.overflow = mobileMenu.classList.contains("active")
-      ? "hidden"
-      : "";
+  function setMobileMenu(open) {
+    if (!mobileMenu || !mobileMenuOverlay) return;
+    mobileMenu.classList.toggle("active", open);
+    mobileMenuOverlay.classList.toggle("active", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    if (hamburger) {
+      hamburger.setAttribute("aria-expanded", String(open));
+    }
   }
 
-  hamburger.addEventListener("click", toggleMobileMenu);
-  mobileMenuOverlay.addEventListener("click", toggleMobileMenu);
+  function toggleMobileMenu() {
+    const isOpen = mobileMenu ? mobileMenu.classList.contains("active") : false;
+    setMobileMenu(!isOpen);
+  }
+
+  if (hamburger) hamburger.addEventListener("click", toggleMobileMenu);
+  if (mobileClose) mobileClose.addEventListener("click", () => setMobileMenu(false));
+  if (mobileMenuOverlay) mobileMenuOverlay.addEventListener("click", () => setMobileMenu(false));
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mobileMenu && mobileMenu.classList.contains("active")) {
+      setMobileMenu(false);
+    }
+  });
 
   mobileNavLinks.forEach((link) => {
     link.addEventListener("click", function (e) {
       const href = this.getAttribute("href");
-      if (href.startsWith("#")) {
+      if (href && href.startsWith("#")) {
         e.preventDefault();
-        toggleMobileMenu();
+        setMobileMenu(false);
         const targetId = href.substring(1);
         const targetSection = document.getElementById(targetId);
         if (targetSection) {
@@ -91,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
               behavior: "smooth",
               block: "start",
             });
-          }, 300);
+          }, 180);
         }
       }
     });
@@ -101,35 +113,37 @@ document.addEventListener("DOMContentLoaded", function () {
   const themeToggle = document.getElementById("theme-toggle");
   const htmlElement = document.documentElement;
 
-  // Check for saved theme preference
+  const SUN_SVG =
+    '<circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />';
+  const MOON_SVG =
+    '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />';
+
   const currentTheme = localStorage.getItem("theme") || "dark";
   htmlElement.setAttribute("data-theme", currentTheme);
   updateThemeIcon(currentTheme);
 
-  themeToggle.addEventListener("click", function () {
-    const currentTheme = htmlElement.getAttribute("data-theme");
-    const newTheme = currentTheme === "dark" ? "light" : "dark";
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      const activeTheme = htmlElement.getAttribute("data-theme");
+      const newTheme = activeTheme === "dark" ? "light" : "dark";
 
-    htmlElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-    updateThemeIcon(newTheme);
-
-    // Add animation effect
-    this.style.transform = "rotate(360deg)";
-    setTimeout(() => {
-      this.style.transform = "rotate(0deg)";
-    }, 300);
-  });
+      htmlElement.setAttribute("data-theme", newTheme);
+      localStorage.setItem("theme", newTheme);
+      updateThemeIcon(newTheme);
+    });
+  }
 
   function updateThemeIcon(theme) {
-    const icon = themeToggle.querySelector("i");
-    if (theme === "dark") {
-      icon.className = "fas fa-sun";
-      themeToggle.setAttribute("aria-pressed", "false");
-    } else {
-      icon.className = "fas fa-moon";
-      themeToggle.setAttribute("aria-pressed", "true");
+    if (!themeToggle) return;
+    const svg = themeToggle.querySelector("svg");
+    if (svg) {
+      svg.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
     }
+    themeToggle.setAttribute("aria-pressed", String(theme === "light"));
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+    );
   }
 
   /* ===== PROJECT FILTER ===== */
