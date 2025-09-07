@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/Public/Images/favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="Public/Images/favicon.ico" type="image/x-icon" />
 
 
   <meta name="google-site-verification" content="BYzU8HXRD_8ep2fM8Oe0f0Yv8YJ2h3KX6Y5Y7ZcVZs" />
@@ -133,14 +133,13 @@
     </script>
 
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+  <!-- Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
 
-  <!-- Font Awesome -->
+  <!-- Font Awesome (retained until remaining sections finish migrating to Lucide SVGs) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <!-- Custom CSS -->
@@ -149,44 +148,75 @@
 
 <body>
   <!-- Navbar -->
-  <nav class="navbar">
+  <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#home" class="logo">Nikhil<span>.dev</span></a>
+      <a href="#home" class="logo">Nikhil<span class="logo-dot">.dev</span></a>
 
-      <ul class="navlist">
-        <li><a href="#home" class="navlinks active">Home</a></li>
-        <li><a href="#about" class="navlinks">About</a></li>
-        <li><a href="#skills" class="navlinks">Skills</a></li>
-        <li><a href="#projects" class="navlinks">Projects</a></li>
-        <li><a href="#contact" class="navlinks">Contact</a></li>
-        <li><a href="articles.html" class="navlinks">Articles</a></li>
-      </ul>
+      <nav aria-label="Primary navigation">
+        <ul class="navlist">
+          <li><a href="#home" class="navlinks active">Home</a></li>
+          <li><a href="#about" class="navlinks">About</a></li>
+          <li><a href="#skills" class="navlinks">Skills</a></li>
+          <li><a href="#projects" class="navlinks">Projects</a></li>
+          <li><a href="articles.html" class="navlinks">Articles</a></li>
+          <li><a href="#contact" class="navlinks">Contact</a></li>
+        </ul>
+      </nav>
 
       <div class="nav-right">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-          <i class="fas fa-moon"></i>
+        <a href="https://nikhilxagr.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-nav">
+          <span>New Portfolio</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon icon-lg" id="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
         </button>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <i class="fas fa-bars"></i>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </div>
-  </nav>
+  </header>
 
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu">
+  <aside class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-title">Navigation</span>
+      <button class="mobile-close" id="mobile-close" type="button" aria-label="Close navigation menu">
+        <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
     <ul class="mobile-navlist">
-      <li><a href="#home" class="mobile-navlinks">Home</a></li>
+      <li><a href="#home" class="mobile-navlinks active">Home</a></li>
       <li><a href="#about" class="mobile-navlinks">About</a></li>
       <li><a href="#skills" class="mobile-navlinks">Skills</a></li>
       <li><a href="#projects" class="mobile-navlinks">Projects</a></li>
-      <li><a href="#contact" class="mobile-navlinks">Contact</a></li>
       <li><a href="articles.html" class="mobile-navlinks">Articles</a></li>
+      <li><a href="#contact" class="mobile-navlinks">Contact</a></li>
     </ul>
-  </div>
+    <div class="mobile-menu-footer">
+      <a href="https://nikhilxagr.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-accent mobile-cta">
+        <span>Visit New Portfolio</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+  </aside>
 
   <main class="main-container">
     <!-- Hero Section -->
