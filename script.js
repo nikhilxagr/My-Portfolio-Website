@@ -152,29 +152,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", function () {
-      // Remove active class from all buttons
       filterButtons.forEach((btn) => btn.classList.remove("active"));
-      // Add active class to clicked button
       this.classList.add("active");
 
       const filterValue = this.getAttribute("data-filter");
 
       projectCards.forEach((card) => {
-        // Hide all cards first
-        card.style.display = "none";
-        card.style.animation = "none";
-
-        // Show cards based on filter
-        setTimeout(() => {
-          if (
-            filterValue === "all" ||
-            card.getAttribute("data-category") === filterValue ||
-            card.getAttribute("data-category") === "all"
-          ) {
-            card.style.display = "block";
-            card.style.animation = "fadeInUp 0.6s ease forwards";
-          }
-        }, 10);
+        const matches =
+          filterValue === "all" || card.getAttribute("data-category") === filterValue;
+        card.style.display = matches ? "flex" : "none";
       });
     });
   });
@@ -334,108 +320,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 300);
   }
 
-  /* ===== SCROLL ANIMATIONS ===== */
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -100px 0px",
-  };
-
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  }, observerOptions);
-
-  // Observe all sections
-  sections.forEach((section) => {
-    section.style.opacity = "0";
-    section.style.transform = "translateY(30px)";
-    section.style.transition = "opacity 0.6s ease, transform 0.6s ease";
-    observer.observe(section);
-  });
-
-  /* ===== TYPING EFFECT (Optional Enhancement) ===== */
-  const heroSubtitle = document.querySelector(".hero-subtitle");
-  if (heroSubtitle) {
-    const originalText = heroSubtitle.textContent;
-    const words = originalText.split(" | ");
-    let currentIndex = 0;
-
-    function typeWriter() {
-      heroSubtitle.style.opacity = "0";
-      setTimeout(() => {
-        heroSubtitle.textContent = words[currentIndex];
-        heroSubtitle.style.opacity = "1";
-        currentIndex = (currentIndex + 1) % words.length;
-      }, 300);
-    }
-
-    // Uncomment to enable typing effect
-    // setInterval(typeWriter, 3000);
-  }
-
-  /* ===== LAZY LOADING IMAGES ===== */
-  const images = document.querySelectorAll("img[loading='lazy']");
-  const imageObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.src = img.src; // Trigger load
-          img.classList.add("loaded");
-          imageObserver.unobserve(img);
-        }
-      });
-    },
-    {
-      rootMargin: "50px",
-    }
-  );
-
-  images.forEach((img) => imageObserver.observe(img));
-
-  /* ===== PREVENT EMPTY FORM SUBMISSION ===== */
-  const formInputs = document.querySelectorAll(
-    "input[required], textarea[required]"
-  );
-  formInputs.forEach((input) => {
-    input.addEventListener("invalid", function (e) {
-      e.preventDefault();
-      this.classList.add("error");
-      showNotification(`Please fill in the ${this.name} field`, "error");
-    });
-
-    input.addEventListener("input", function () {
-      this.classList.remove("error");
-    });
-  });
-
   /* ===== EXTERNAL LINK HANDLING ===== */
   const externalLinks = document.querySelectorAll('a[target="_blank"]');
   externalLinks.forEach((link) => {
     link.setAttribute("rel", "noopener noreferrer");
   });
-
-  /* ===== PERFORMANCE OPTIMIZATION ===== */
-  // Debounce scroll event
-  let scrollTimeout;
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (scrollTimeout) {
-        window.cancelAnimationFrame(scrollTimeout);
-      }
-      scrollTimeout = window.requestAnimationFrame(function () {
-        // Scroll-based animations
-      });
-    },
-    { passive: true }
-  );
-
-  console.log("✅ Portfolio loaded successfully!");
 });
 
 /* ===== UTILITY FUNCTIONS ===== */
