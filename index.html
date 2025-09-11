@@ -644,37 +644,35 @@
     <section class="projects-section" id="projects">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Featured <span>Projects</span></h2>
-          <p class="section-subtitle">Some of my recent work and creations</p>
+          <span class="section-index">03 / Projects</span>
+          <h2 class="section-title">Selected projects</h2>
+          <p class="section-subtitle">
+            Early builds across responsive UI layouts, interactive web flows, and Python CLI tools
+          </p>
         </div>
 
         <!-- Filter Buttons -->
-        <div class="filter-buttons">
-          <button class="filter-btn active" data-filter="all">
-            All Projects
-          </button>
-          <button class="filter-btn" data-filter="web">Web Apps</button>
-          <button class="filter-btn" data-filter="ui">UI/UX</button>
-          <button class="filter-btn" data-filter="tool">Tools</button>
+        <div class="filter-buttons" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all">All projects</button>
+          <button class="filter-btn" type="button" data-filter="web">Web apps</button>
+          <button class="filter-btn" type="button" data-filter="ui">UI/UX</button>
+          <button class="filter-btn" type="button" data-filter="tool">Tools</button>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1 -->
-          <div class="project-card" data-category="ui">
+          <article class="project-card" data-category="ui">
             <div class="project-image">
-              <img src="./Public/Images/Clone.png" alt="Amazon Clone" loading="lazy" />
-              <div class="project-overlay">
-                <a href="https://amazon-clone-agr.netlify.app/" class="project-link" aria-label="View project"
-                  target="_blank">
-                  <i class="fas fa-external-link-alt"></i>
-                </a>
-              </div>
+              <img src="Public/Images/Clone.png" alt="Amazon UI Clone storefront preview" loading="lazy" />
             </div>
             <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-num">01</span>
+                <span class="project-kind">UI/UX</span>
+              </div>
               <h3>Amazon UI Clone</h3>
               <p>
-                A pixel-perfect UI clone of Amazon built with HTML and CSS,
-                featuring responsive design and smooth animations.
+                Responsive e-commerce storefront replica built with semantic HTML and custom CSS grid layouts.
               </p>
               <div class="tags">
                 <span>HTML</span>
@@ -684,34 +682,37 @@
               <div class="project-links">
                 <a href="https://amazon-clone-agr.netlify.app/" class="btn btn-small btn-primary" target="_blank"
                   rel="noopener noreferrer">
-                  <i class="fas fa-eye"></i> Live Demo
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                  <span>Live Demo</span>
                 </a>
-
-                <a href="the-nikhilcodes/Web-Dev-Projects/tree/main/Amazon%20clone" class="btn btn-small btn-secondary"
-                  target="_blank">
-                  <i class="fab fa-github"></i> Source Code
+                <a href="https://github.com/the-nikhilcodes/Web-Dev-Projects/tree/main/Amazon%20clone"
+                  class="btn btn-small btn-secondary" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                  <span>Source Code</span>
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- Project 2 -->
-          <div class="project-card" data-category="web">
+          <article class="project-card" data-category="web">
             <div class="project-image">
-              <img src="Public/Images/FoodImage.png" alt="Food Delivery Website" loading="lazy" />
-              <div class="project-overlay">
-                <a href="https://fastfeast-agr.netlify.app/" class="project-link" aria-label="View project"
-                  target="_blank">
-                  <i class="fas fa-external-link-alt"></i>
-                </a>
-              </div>
+              <img src="Public/Images/FoodImage.png" alt="Fast Feast food delivery interface" loading="lazy" />
             </div>
             <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-num">02</span>
+                <span class="project-kind">Web App</span>
+              </div>
               <h3>Fast Feast</h3>
               <p>
-                A modern food delivery platform with interactive menu, cart
-                functionality, and order tracking built with HTML, CSS, and
-                JavaScript.
+                Food delivery web application with interactive menu browsing, cart updates, and order status UI.
               </p>
               <div class="tags">
                 <span>HTML</span>
@@ -719,32 +720,39 @@
                 <span>JavaScript</span>
               </div>
               <div class="project-links">
-                <a href="https://fastfeast-agr.netlify.app/" class="btn btn-small btn-primary" target="_blank">
-                  <i class="fas fa-eye"></i> Live Demo
+                <a href="https://fastfeast-agr.netlify.app/" class="btn btn-small btn-primary" target="_blank"
+                  rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                  <span>Live Demo</span>
                 </a>
-                <a href="the-nikhilcodes/Web-Dev-Projects/tree/main/Food%20Delivery%20Website"
-                  class="btn btn-small btn-secondary" target="_blank">
-                  <i class="fab fa-github"></i> Source Code
+                <a href="https://github.com/the-nikhilcodes/Web-Dev-Projects/tree/main/Food%20Delivery%20Website"
+                  class="btn btn-small btn-secondary" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                  <span>Source Code</span>
                 </a>
               </div>
             </div>
-          </div>
+          </article>
 
           <!-- Project 3 -->
-          <div class="project-card" data-category="tool">
+          <article class="project-card" data-category="tool">
             <div class="project-image">
-              <img src="Public/Images/YTimg.png" alt="YouTube Video Downloader" loading="lazy" />
-              <div class="project-overlay">
-                <a href="#" class="project-link" aria-label="View project">
-                  <i class="fas fa-external-link-alt"></i>
-                </a>
-              </div>
+              <img src="Public/Images/YTimg.png" alt="YouTube Video Downloader CLI tool screenshot" loading="lazy" />
             </div>
             <div class="project-content">
+              <div class="project-meta-row">
+                <span class="project-num">03</span>
+                <span class="project-kind">Python CLI</span>
+              </div>
               <h3>YouTube Video Downloader</h3>
               <p>
-                A Python-based tool for downloading YouTube videos with
-                support for multiple formats and quality options.
+                Python command-line utility supporting stream selection, format options, and local media downloads.
               </p>
               <div class="tags">
                 <span>Python</span>
@@ -752,33 +760,32 @@
                 <span>CLI</span>
               </div>
               <div class="project-links">
-                <!-- <a href="#" class="btn btn-small btn-primary">
-                                    <i class="fas fa-eye"></i> Coming Soon
-                                </a> -->
-                <a href="the-nikhilcodes/Python-projects/tree/main/YT%20video%20downloader"
-                  class="btn btn-small btn-secondary" target="_blank">
-                  <i class="fab fa-github"></i> Source Code
+                <a href="https://github.com/the-nikhilcodes/Python-projects/tree/main/YT%20video%20downloader"
+                  class="btn btn-small btn-primary" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                  <span>Source Code</span>
                 </a>
               </div>
             </div>
-          </div>
-
-          <!-- More Projects Coming Soon -->
-          <div class="project-card coming-soon" data-category="all">
-            <div class="coming-soon-content">
-              <i class="fas fa-rocket"></i>
-              <h3>More Projects Coming Soon</h3>
-              <p>
-                I'm constantly working on new and exciting projects. Stay
-                tuned for updates!
-              </p>
-            </div>
-          </div>
+          </article>
         </div>
 
         <div class="view-all-container">
-          <a href="articles.html" class="btn btn-primary" target="_blank">
-            <i class="fas fa-th"></i> View All Articles
+          <a href="articles.html" class="btn btn-secondary">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            </svg>
+            <span>Read Articles</span>
+          </a>
+          <a href="https://nikhilxagr.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            <span>See Latest Projects</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
           </a>
         </div>
       </div>
