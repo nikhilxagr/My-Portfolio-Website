@@ -203,67 +203,53 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // Disable button + show spinner
+      // Disable button while sending
       if (submitButton) {
         submitButton.disabled = true;
-        submitButton.innerHTML =
-          '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitButton.textContent = "Sending...";
       }
 
       try {
-        // Use FormData so Formspree receives the fields as a normal form post
         const formData = new FormData(contactForm);
 
         const response = await fetch(contactForm.action, {
           method: "POST",
           body: formData,
           headers: {
-            Accept: "application/json", // tells Formspree we expect JSON back
+            Accept: "application/json",
           },
         });
 
         if (response.ok) {
-          // success
           showNotification(
-            "✅ Message sent — thank you! I'll get back to you soon.",
+            "Message sent. Thank you, I will reply soon.",
             "success"
           );
           contactForm.reset();
-          console.log("Formspree response ok");
         } else {
-          // response not ok — try to parse error info
           let data = null;
           try {
             data = await response.json();
           } catch (err) {
-            // not JSON or empty
+            // empty or non-JSON response
           }
 
           if (data && data.errors && data.errors.length) {
             const msg = data.errors.map((x) => x.message).join(" — ");
             showNotification(msg, "error");
-            console.warn("Formspree errors:", data.errors);
           } else {
             showNotification(
-              "❌ Failed to send message. Please try again later.",
+              "Failed to send message. Please email nikhilxagr.ai@gmail.com directly.",
               "error"
-            );
-            console.warn(
-              "Formspree non-ok response",
-              response.status,
-              response.statusText
             );
           }
         }
       } catch (err) {
-        // network or CORS error
         showNotification(
-          "⚠ Network error — please check your connection and try again.",
+          "Network error. Please check your connection or email nikhilxagr.ai@gmail.com.",
           "error"
         );
-        console.error("Form submission error:", err);
       } finally {
-        // restore button state
         if (submitButton) {
           submitButton.disabled = false;
           if (originalText !== null) submitButton.innerHTML = originalText;
@@ -272,6 +258,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* ===== COPY EMAIL ACTION ===== */
+  const copyButtons = document.querySelectorAll("[data-copy-email]");
+  copyButtons.forEach((btn) => {
+    btn.addEventListener("click", async function () {
+      const emailText = this.getAttribute("data-copy-email");
+      if (!emailText) return;
+      try {
+        await navigator.clipboard.writeText(emailText);
+        const prevLabel = this.textContent;
+        this.textContent = "Copied";
+        showNotification(`Copied ${emailText}`, "success");
+        setTimeout(() => {
+          this.textContent = prevLabel;
+        }, 1800);
+      } catch (err) {
+        showNotification(`Email: ${emailText}`, "info");
+      }
+    });
+  });
+
   /* ===== NOTIFICATION SYSTEM ===== */
   function showNotification(message, type = "info") {
     const container =
@@ -279,28 +285,28 @@ document.addEventListener("DOMContentLoaded", function () {
       createNotificationContainer();
     const notification = document.createElement("div");
     notification.className = `notification ${type}`;
-    notification.innerHTML = `
-            <span>${message}</span>
-            <button class="notification-close" aria-label="Close notification">
-                <i class="fas fa-times"></i>
-            </button>
-        `;
+    const span = document.createElement("span");
+    span.textContent = message;
 
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "notification-close";
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Close notification");
+    closeBtn.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>';
+
+    notification.appendChild(span);
+    notification.appendChild(closeBtn);
     container.appendChild(notification);
 
-    // Show notification
     setTimeout(() => {
       notification.classList.add("show");
     }, 10);
 
-    // Close button
-    notification
-      .querySelector(".notification-close")
-      .addEventListener("click", function () {
-        closeNotification(notification);
-      });
+    closeBtn.addEventListener("click", function () {
+      closeNotification(notification);
+    });
 
-    // Auto close after 5 seconds
     setTimeout(() => {
       closeNotification(notification);
     }, 5000);
@@ -317,7 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
     notification.classList.remove("show");
     setTimeout(() => {
       notification.remove();
-    }, 300);
+    }, 200);
   }
 
   /* ===== EXTERNAL LINK HANDLING ===== */
