@@ -6,6 +6,9 @@
       <stop offset="70%" stop-color="#083344" />
       <stop offset="100%" stop-color="#1e293b" />
     </linearGradient>
+    <clipPath id="footerClip">
+      <rect width="1200" height="130" rx="16" />
+    </clipPath>
     <linearGradient id="footerLine" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#10b981" />
       <stop offset="33%" stop-color="#06b6d4" />
@@ -14,9 +17,11 @@
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="130" rx="16" fill="url(#footerBg)" />
-  <rect x="0" y="0" width="1200" height="5" rx="2.5" fill="url(#footerLine)" />
-  <rect x="0" y="125" width="1200" height="5" rx="2.5" fill="url(#footerLine)" />
+  <g clip-path="url(#footerClip)">
+    <rect width="1200" height="130" fill="url(#footerBg)" />
+    <rect x="0" y="0" width="1200" height="5" fill="url(#footerLine)" />
+    <rect x="0" y="125" width="1200" height="5" fill="url(#footerLine)" />
+  </g>
 
   <text x="600" y="54" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="600">
     Explore the Updated Portfolio at nikhilxagr.vercel.app

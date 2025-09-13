@@ -17,6 +17,9 @@
       <stop offset="50%" stop-color="#38bdf8" />
       <stop offset="100%" stop-color="#34d399" />
     </linearGradient>
+    <clipPath id="bannerClip">
+      <rect width="1200" height="280" rx="18" />
+    </clipPath>
     <radialGradient id="glowLeft" cx="15%" cy="30%" r="45%">
       <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" />
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
@@ -27,13 +30,15 @@
     </radialGradient>
   </defs>
 
-  <rect width="1200" height="280" rx="18" fill="url(#bgGrad)" />
-  <rect width="1200" height="280" rx="18" fill="url(#glowLeft)" />
-  <rect width="1200" height="280" rx="18" fill="url(#glowRight)" />
+  <g clip-path="url(#bannerClip)">
+    <rect width="1200" height="280" fill="url(#bgGrad)" />
+    <rect width="1200" height="280" fill="url(#glowLeft)" />
+    <rect width="1200" height="280" fill="url(#glowRight)" />
 
-  <!-- Top & bottom full-spectrum accent bars -->
-  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#stripeGrad)" />
-  <rect x="0" y="274" width="1200" height="6" rx="3" fill="url(#stripeGrad)" />
+    <!-- Top & bottom full-spectrum accent bars -->
+    <rect x="0" y="0" width="1200" height="6" fill="url(#stripeGrad)" />
+    <rect x="0" y="274" width="1200" height="6" fill="url(#stripeGrad)" />
+  </g>
 
   <!-- Decorative subtle circuit grid lines -->
   <g stroke="#94a3b8" stroke-opacity="0.12" stroke-width="1">
@@ -47,9 +52,9 @@
   </g>
 
   <!-- Colored badge pill -->
-  <rect x="430" y="42" width="340" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
-  <circle cx="452" cy="58" r="5" fill="#10b981" />
-  <text x="608" y="63" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">
+  <rect x="410" y="42" width="380" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+  <circle cx="434" cy="58" r="5" fill="#10b981" />
+  <text x="612" y="63" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">
     NIKHIL.DEV · PORTFOLIO &amp; SECURITY ARCHIVE
   </text>
 
