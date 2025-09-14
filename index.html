@@ -152,7 +152,7 @@
 
       <nav aria-label="Primary navigation">
         <ul class="navlist">
-          <li><a href="#home" class="navlinks active">Home</a></li>
+          <li><a href="#home" class="navlinks active" aria-current="page">Home</a></li>
           <li><a href="#about" class="navlinks">About</a></li>
           <li><a href="#skills" class="navlinks">Skills</a></li>
           <li><a href="#projects" class="navlinks">Projects</a></li>
@@ -655,10 +655,10 @@
 
         <!-- Filter Buttons -->
         <div class="filter-buttons" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn active" type="button" data-filter="all">All projects</button>
-          <button class="filter-btn" type="button" data-filter="web">Web apps</button>
-          <button class="filter-btn" type="button" data-filter="ui">UI/UX</button>
-          <button class="filter-btn" type="button" data-filter="tool">Tools</button>
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All projects</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web apps</button>
+          <button class="filter-btn" type="button" data-filter="ui" aria-pressed="false">UI/UX</button>
+          <button class="filter-btn" type="button" data-filter="tool" aria-pressed="false">Tools</button>
         </div>
 
         <div class="projects-grid">

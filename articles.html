@@ -34,7 +34,7 @@
           <li><a href="index.html#about" class="navlinks">About</a></li>
           <li><a href="index.html#skills" class="navlinks">Skills</a></li>
           <li><a href="index.html#projects" class="navlinks">Projects</a></li>
-          <li><a href="articles.html" class="navlinks active">Articles</a></li>
+          <li><a href="articles.html" class="navlinks active" aria-current="page">Articles</a></li>
           <li><a href="index.html#contact" class="navlinks">Contact</a></li>
         </ul>
       </nav>
@@ -140,11 +140,11 @@
           </div>
 
           <div class="category-filters" role="group" aria-label="Filter articles by topic">
-            <button class="category-btn active" type="button" data-category="all">All</button>
-            <button class="category-btn" type="button" data-category="ai">AI/ML</button>
-            <button class="category-btn" type="button" data-category="tech">Technology</button>
-            <button class="category-btn" type="button" data-category="web-dev">Web dev</button>
-            <button class="category-btn" type="button" data-category="security">Security</button>
+            <button class="category-btn active" type="button" data-category="all" aria-pressed="true">All</button>
+            <button class="category-btn" type="button" data-category="ai" aria-pressed="false">AI/ML</button>
+            <button class="category-btn" type="button" data-category="tech" aria-pressed="false">Technology</button>
+            <button class="category-btn" type="button" data-category="web-dev" aria-pressed="false">Web dev</button>
+            <button class="category-btn" type="button" data-category="security" aria-pressed="false">Security</button>
           </div>
         </div>
       </div>
