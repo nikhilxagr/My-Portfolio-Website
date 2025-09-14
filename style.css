@@ -115,6 +115,25 @@ body {
     outline-offset: 2px;
 }
 
+.skip-link {
+    position: absolute;
+    top: -64px;
+    left: var(--space-4);
+    z-index: 2000;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: top var(--dur-fast) var(--ease);
+}
+
+.skip-link:focus {
+    top: var(--space-3);
+}
+
 .icon {
     width: 16px;
     height: 16px;
@@ -140,6 +159,10 @@ body {
 section {
     padding: var(--space-20) 0;
     position: relative;
+}
+
+section[id] {
+    scroll-margin-top: 80px;
 }
 
 /* ===== NAVBAR ===== */
