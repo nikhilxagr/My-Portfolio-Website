@@ -46,8 +46,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   categoryButtons.forEach((button) => {
     button.addEventListener("click", function () {
-      categoryButtons.forEach((btn) => btn.classList.remove("active"));
+      categoryButtons.forEach((btn) => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
       this.classList.add("active");
+      this.setAttribute("aria-pressed", "true");
       activeCategory = (this.getAttribute("data-category") || "all").toLowerCase();
       applyArticleFilters();
     });

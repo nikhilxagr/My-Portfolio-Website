@@ -332,6 +332,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 200);
   }
 
+  /* ===== BACK TO TOP ACTIONS ===== */
+  const scrollTopButtons = document.querySelectorAll("[data-scroll-top]");
+  scrollTopButtons.forEach((btn) => {
+    btn.addEventListener("click", scrollToTop);
+  });
+
   /* ===== EXTERNAL LINK HANDLING ===== */
   const externalLinks = document.querySelectorAll('a[target="_blank"]');
   externalLinks.forEach((link) => {
@@ -341,7 +347,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* ===== UTILITY FUNCTIONS ===== */
 
-// Smooth scroll to top
+// Scroll to top
 function scrollToTop() {
   window.scrollTo({
     top: 0,
@@ -351,9 +357,7 @@ function scrollToTop() {
 
 // Copy to clipboard
 function copyToClipboard(text) {
-  navigator.clipboard.writeText(text).then(() => {
-    showNotification("Copied to clipboard!", "success");
-  });
+  navigator.clipboard.writeText(text);
 }
 
 // Format date
