@@ -118,7 +118,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const MOON_SVG =
     '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />';
 
-  const currentTheme = localStorage.getItem("theme") || "dark";
+  const currentTheme =
+    localStorage.getItem("theme") ||
+    (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
   htmlElement.setAttribute("data-theme", currentTheme);
   updateThemeIcon(currentTheme);
 
@@ -152,8 +154,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", function () {
-      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      filterButtons.forEach((btn) => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
       this.classList.add("active");
+      this.setAttribute("aria-pressed", "true");
 
       const filterValue = this.getAttribute("data-filter");
 

@@ -19,6 +19,13 @@
   <!-- Shared & Page CSS -->
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="articles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
 
 <body>
