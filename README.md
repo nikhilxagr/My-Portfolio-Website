@@ -255,6 +255,8 @@ Then open `http://localhost:8080` in your browser.
 | `X-Content-Type-Options` | `nosniff` | Prevents MIME-type sniffing |
 | `X-Frame-Options` | `DENY` | Blocks clickjacking embeds |
 | `X-XSS-Protection` | `1; mode=block` | Legacy XSS filter safeguard |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Limits cross-origin referrer leakage |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` | Restricts unused browser hardware APIs |
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/the-nikhilcodes/My-Portfolio-)
 
@@ -267,9 +269,11 @@ Then open `http://localhost:8080` in your browser.
 - [x] Redesigned fixed navbar with **New Portfolio** CTA (`https://nikhilxagr.vercel.app/`)
 - [x] Asymmetric Hero split with Developer Dossier and portrait frame
 - [x] Updated contact channels with `nikhilxagr.ai@gmail.com` and one-click copy
-- [x] Standardized Lucide SVG icon set and Dark/Light Ink theme ramp
+- [x] Standardized Lucide SVG icon set, pre-paint theme init, and Dark/Light Ink ramp
+- [x] Keyboard accessibility: skip-to-content link, `prefers-reduced-motion`, ARIA states, and Back to top control
 - [x] Fixed GitHub repository, social profile, and LinkedIn Pulse article links
 - [x] Dedicated **Privacy Policy** (`privacy.html`), **Terms of Service** (`terms.html`), and updated `sitemap.xml`
+- [x] Hardened Vercel security headers (`Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`)
 - [ ] Publish remaining in-draft JavaScript and Web Security articles on LinkedIn Pulse
 - [ ] Archive migration redirects once all legacy demos move to `nikhilxagr.vercel.app`
 
