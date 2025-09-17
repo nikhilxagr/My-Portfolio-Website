@@ -381,10 +381,32 @@ section {
     margin-top: auto;
     padding-top: var(--space-4);
     border-top: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
 }
 
 .mobile-cta {
     width: 100%;
+}
+
+.mobile-legal-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0 var(--space-1);
+}
+
+.mobile-legal-links a {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease);
+}
+
+.mobile-legal-links a:hover {
+    color: var(--text-primary);
 }
 
 /* ===== HERO SECTION ===== */
