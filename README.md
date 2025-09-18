@@ -210,3 +210,95 @@ flowchart TD
     class Formspree,NewSite,SocialRepo ext
     class Gmail inbox
 ```
+
+---
+
+## 🎨 Design Tokens & Theme Matrix
+
+![Theme](https://img.shields.io/badge/05-Color_Tokens_%26_Theme_Matrix-F59E0B?style=for-the-badge)
+
+| Token Role | Dark Mode (`ink`) | Light Mode (`ink`) | Usage |
+| :--- | :--- | :--- | :--- |
+| 🌌 **Page Background** | `#0b0d14` | `#f5f7fa` | Primary viewport canvas |
+| 🪪 **Surface Card** | `#11141c` | `#ffffff` | Dossier, About, Project, Article, Legal cards |
+| 🧱 **Raised Control** | `#1a1e28` | `#eceff4` | Inputs, skill rows, secondary buttons |
+| ✏️ **Primary Text** | `#eef0f5` | `#111827` | Headings and high-contrast body text |
+| ✨ **Signal Accent** | `#e5a93b` | `#9e6208` | New Portfolio CTA, active indicators, section tags |
+| 🟢 **Positive State** | `#4cc38a` | `#16a34a` | Status dot and form success toast |
+| 🔴 **Negative State** | `#e5484d` | `#dc2626` | Validation errors and failed request toast |
+
+---
+
+## 💻 Running Locally & Deployment
+
+![Setup](https://img.shields.io/badge/06-Local_Setup_%26_Vercel_Deploy-8B5CF6?style=for-the-badge)
+
+This repository is a zero-build static site (`HTML5` + `CSS3` + `ES6 JS`) with no bundler required.
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/the-nikhilcodes/My-Portfolio-.git
+cd My-Portfolio-
+
+# 2. Serve locally using Python or Node
+python -m http.server 8080
+# or
+npx serve .
+```
+
+Then open `http://localhost:8080` in your browser.
+
+### Vercel Production Security Headers (`vercel.json`)
+
+| Header | Value | Protection |
+| :--- | :--- | :--- |
+| `X-Content-Type-Options` | `nosniff` | Prevents MIME-type sniffing |
+| `X-Frame-Options` | `DENY` | Blocks clickjacking embeds |
+| `X-XSS-Protection` | `1; mode=block` | Legacy XSS filter safeguard |
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/the-nikhilcodes/My-Portfolio-)
+
+---
+
+## 🗺 Roadmap
+
+![Roadmap](https://img.shields.io/badge/07-Project_Roadmap-0EA5E9?style=for-the-badge)
+
+- [x] Redesigned fixed navbar with **New Portfolio** CTA (`https://nikhilxagr.vercel.app/`)
+- [x] Asymmetric Hero split with Developer Dossier and portrait frame
+- [x] Updated contact channels with `nikhilxagr.ai@gmail.com` and one-click copy
+- [x] Standardized Lucide SVG icon set and Dark/Light Ink theme ramp
+- [x] Fixed GitHub repository, social profile, and LinkedIn Pulse article links
+- [x] Dedicated **Privacy Policy** (`privacy.html`), **Terms of Service** (`terms.html`), and updated `sitemap.xml`
+- [ ] Publish remaining in-draft JavaScript and Web Security articles on LinkedIn Pulse
+- [ ] Archive migration redirects once all legacy demos move to `nikhilxagr.vercel.app`
+
+---
+
+## ⚖️ License, Privacy & Terms
+
+![Legal](https://img.shields.io/badge/08-Legal_%26_MIT_License-14B8A6?style=for-the-badge)
+
+- **Source License:** Distributed under the [MIT License](./License). Copyright &copy; 2025 Nikhil Agrahari.
+- **Privacy Policy:** Read [`privacy.html`](./privacy.html) for Formspree message processing and `localStorage` usage.
+- **Terms of Service:** Read [`terms.html`](./terms.html) for demo disclaimers and usage terms.
+
+---
+
+## 📬 Contact & Legal
+
+![Contact](https://img.shields.io/badge/09-Connect_With_Nikhil-EF4444?style=for-the-badge)
+
+<div align="center">
+
+[![Email](https://img.shields.io/badge/Email-nikhilxagr.ai%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nikhilxagr.ai@gmail.com)
+[![New Portfolio](https://img.shields.io/badge/New_Portfolio-nikhilxagr.vercel.app-F59E0B?style=for-the-badge&logo=vercel&logoColor=white)](https://nikhilxagr.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-nikhilxagr-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/nikhilxagr)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-nikhilxagr-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikhilxagr)
+[![X](https://img.shields.io/badge/X-@nikhilxagr-0F172A?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/nikhilxagr)
+
+<br />
+
+![Nikhil Agrahari Portfolio Footer](./Public/Images/readme-footer.svg)
+
+</div>
