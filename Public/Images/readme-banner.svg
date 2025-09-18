@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Nikhil Agrahari Portfolio Archive Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d14" />
+      <stop offset="45%" stop-color="#141b2d" />
+      <stop offset="100%" stop-color="#1d1836" />
+    </linearGradient>
+    <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="25%" stop-color="#ec4899" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="75%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="15%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="280" rx="18" fill="url(#glowLeft)" />
+  <rect width="1200" height="280" rx="18" fill="url(#glowRight)" />
+
+  <!-- Top & bottom full-spectrum accent bars -->
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#stripeGrad)" />
+  <rect x="0" y="274" width="1200" height="6" rx="3" fill="url(#stripeGrad)" />
+
+  <!-- Decorative subtle circuit grid lines -->
+  <g stroke="#94a3b8" stroke-opacity="0.12" stroke-width="1">
+    <line x1="0" y1="70" x2="1200" y2="70" />
+    <line x1="0" y1="140" x2="1200" y2="140" />
+    <line x1="0" y1="210" x2="1200" y2="210" />
+    <line x1="240" y1="0" x2="240" y2="280" />
+    <line x1="480" y1="0" x2="480" y2="280" />
+    <line x1="720" y1="0" x2="720" y2="280" />
+    <line x1="960" y1="0" x2="960" y2="280" />
+  </g>
+
+  <!-- Colored badge pill -->
+  <rect x="430" y="42" width="340" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+  <circle cx="452" cy="58" r="5" fill="#10b981" />
+  <text x="608" y="63" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">
+    NIKHIL.DEV · PORTFOLIO &amp; SECURITY ARCHIVE
+  </text>
+
+  <!-- Main Heading -->
+  <text x="600" y="132" text-anchor="middle" fill="url(#titleGrad)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-0.5">
+    Nikhil Agrahari — Portfolio
+  </text>
+
+  <!-- Subtitle -->
+  <text x="600" y="172" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="400">
+    Web Development · Cybersecurity Tooling · Technical Articles · Legal &amp; DFD Docs
+  </text>
+
+  <!-- Colored Feature Pills -->
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="206" y="206" width="150" height="32" rx="8" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" />
+    <text x="281" y="227" text-anchor="middle" fill="#fcd34d">HTML5 · CSS3 · JS</text>
+
+    <rect x="372" y="206" width="160" height="32" rx="8" fill="#06b6d4" fill-opacity="0.18" stroke="#06b6d4" />
+    <text x="452" y="227" text-anchor="middle" fill="#67e8f9">Dark &amp; Light Theme</text>
+
+    <rect x="548" y="206" width="150" height="32" rx="8" fill="#10b981" fill-opacity="0.18" stroke="#10b981" />
+    <text x="623" y="227" text-anchor="middle" fill="#6ee7b7">Formspree Ready</text>
+
+    <rect x="714" y="206" width="140" height="32" rx="8" fill="#8b5cf6" fill-opacity="0.18" stroke="#8b5cf6" />
+    <text x="784" y="227" text-anchor="middle" fill="#c4b5fd">Privacy &amp; Terms</text>
+
+    <rect x="870" y="206" width="124" height="32" rx="8" fill="#ec4899" fill-opacity="0.18" stroke="#ec4899" />
+    <text x="932" y="227" text-anchor="middle" fill="#f9a8d4">Vercel Live</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" width="1200" height="130" role="img" aria-label="Nikhil Agrahari Portfolio Footer Banner">
+  <defs>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="35%" stop-color="#0f172a" />
+      <stop offset="70%" stop-color="#083344" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="footerLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="33%" stop-color="#06b6d4" />
+      <stop offset="66%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="130" rx="16" fill="url(#footerBg)" />
+  <rect x="0" y="0" width="1200" height="5" rx="2.5" fill="url(#footerLine)" />
+  <rect x="0" y="125" width="1200" height="5" rx="2.5" fill="url(#footerLine)" />
+
+  <text x="600" y="54" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="600">
+    Explore the Updated Portfolio at nikhilxagr.vercel.app
+  </text>
+  <text x="600" y="88" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14">
+    Contact: nikhilxagr.ai@gmail.com  ·  GitHub: @nikhilxagr  ·  MIT Licensed Portfolio Archive
+  </text>
+</svg>
